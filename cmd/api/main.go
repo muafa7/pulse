@@ -1,7 +1,9 @@
 package main
 
 import (
+	"errors"
 	"log"
+	"net/http"
 
 	"github.com/muafa7/pulse/internal/server"
 )
@@ -9,9 +11,10 @@ import (
 func main() {
 	srv := server.New()
 
-	log.Println("Starting server on :8080")
+	log.Printf("Starting server on %s", srv.Addr)
 
-	if err := srv.ListenAndServe(); err != nil {
+	if err := srv.ListenAndServe(); err != nil &&
+		!errors.Is(err, http.ErrServerClosed) {
 		log.Fatal(err)
 	}
 }
